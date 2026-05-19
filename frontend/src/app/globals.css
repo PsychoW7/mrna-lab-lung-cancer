@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --grid-color: rgba(255, 255, 255, 0.025);
+}
+
+html,
+body {
+  background: theme(colors.bg.base);
+  color: theme(colors.ink.primary);
+  font-family: theme(fontFamily.sans);
+  min-height: 100vh;
+}
+
+/* Subtle dot-grid background */
+body {
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--grid-color) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: theme(colors.bg.subtle);
+}
+::-webkit-scrollbar-thumb {
+  background: theme(colors.bg.border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: theme(colors.ink.dim);
+}
+
+/* Sequence display: large blocks of nt */
+.seq-block {
+  font-family: theme(fontFamily.mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  word-break: break-all;
+}
+
+/* Dot-bracket display */
+.dot-bracket {
+  font-family: theme(fontFamily.mono);
+  font-size: 0.65rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+  word-break: break-all;
+}
+
+/* Glowing border when an agent is active */
+.agent-active {
+  border-color: theme(colors.accent.bio);
+  box-shadow: 0 0 0 1px theme(colors.accent.bio), 0 0 24px rgba(0, 217, 126, 0.25);
+}
+
+.agent-done {
+  border-color: theme(colors.accent.plasma);
+}
+
+.agent-error {
+  border-color: theme(colors.accent.coral);
+}
+
+/* Terminal-like log display */
+.terminal-log {
+  font-family: theme(fontFamily.mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* Card */
+.card {
+  background: theme(colors.bg.card);
+  border: 1px solid theme(colors.bg.border);
+  border-radius: 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background: theme(colors.accent.bio);
+  color: theme(colors.bg.base);
+  font-weight: 600;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  transition: filter 0.15s ease, transform 0.05s ease;
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: theme(colors.bg.subtle);
+  color: theme(colors.ink.primary);
+  border: 1px solid theme(colors.bg.border);
+  font-weight: 500;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+}
+.btn-secondary:hover {
+  border-color: theme(colors.accent.bio);
+}

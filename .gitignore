@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node / Next
+node_modules/
+.next/
+out/
+.npm/
+.eslintcache
+*.log
+
+# Env / secrets
+.env
+.env.local
+.env*.local
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Build / dist
+dist/
+build/
+
+# MHCflurry models cache (lourds)
+~/.local/share/mhcflurry/
+
+# Outputs
+*.ps
+events*.json
+mrna_candidate_*.json
